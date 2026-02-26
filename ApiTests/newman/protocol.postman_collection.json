@@ -1,0 +1,359 @@
+{
+	"info": {
+		"_postman_id": "1132f11a-6869-47af-9aa8-b1c26497123b",
+		"name": "protocol",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+		"_exporter_id": "48258169",
+		"_collection_link": "https://janetagu-3288863.postman.co/workspace/Jane's-Team's-Workspace~9f5b9c7b-3bdc-4c00-85a5-d9f792aceda5/collection/48258169-1132f11a-6869-47af-9aa8-b1c26497123b?action=share&source=collection_link&creator=48258169"
+	},
+	"item": [
+		{
+			"name": "Login",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"var jsonData = pm.response.json();\r",
+							"var token = jsonData.token;\r",
+							"pm.collectionVariables.set(\"token\", token);\r",
+							""
+						],
+						"type": "text/javascript",
+						"packages": {}
+					}
+				}
+			],
+			"request": {
+				"auth": {
+					"type": "noauth"
+				},
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n    \"username\": \"test1\",\r\n    \"password\": \"test1\"\r\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "{{url}}/api/users/login",
+					"host": [
+						"{{url}}"
+					],
+					"path": [
+						"api",
+						"users",
+						"login"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Get All Protocols",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"pm.test(\"Status code is 200\", function () {",
+							"    pm.response.to.have.status(200);",
+							"});",
+							"",
+							"pm.test(\"Response is array\", function () {",
+							"    var jsonData = pm.response.json();",
+							"    pm.expect(jsonData).to.be.an('array');",
+							"});"
+						],
+						"type": "text/javascript",
+						"packages": {},
+						"requests": {}
+					}
+				}
+			],
+			"request": {
+				"auth": {
+					"type": "bearer",
+					"bearer": [
+						{
+							"key": "token",
+							"value": "{{token}}",
+							"type": "string"
+						}
+					]
+				},
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "{{url}}/api/protocols",
+					"host": [
+						"{{url}}"
+					],
+					"path": [
+						"api",
+						"protocols"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Create Protocol 1",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"pm.test(\"Status code is 201\", function () {",
+							"    pm.response.to.have.status(201);",
+							"});",
+							"",
+							"if (pm.response.code === 201) {",
+							"    var jsonData = pm.response.json();",
+							"    pm.collectionVariables.set(\"protocolId1\", jsonData.id);",
+							"}"
+						],
+						"type": "text/javascript",
+						"packages": {}
+					}
+				}
+			],
+			"request": {
+				"auth": {
+					"type": "bearer",
+					"bearer": [
+						{
+							"key": "token",
+							"value": "{{token}}",
+							"type": "string"
+						}
+					]
+				},
+				"method": "POST",
+				"header": [
+					{
+						"key": "Content-Type",
+						"value": "application/json"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n    \"protocolNumber\": \"TEST-001\",\r\n    \"date\": \"2025-11-19\",\r\n    \"competition\": \"Test Competition\",\r\n    \"time\": \"18:00\",\r\n    \"headReferee\": \"Test Referee\",\r\n    \"venue\": \"Test Venue\",\r\n    \"referees\": [\"Referee 1\", \"Referee 2\"],\r\n    \"teamA\": {\r\n        \"name\": \"Team A\",\r\n        \"coach\": \"Coach A\",\r\n        \"members\": [\r\n            {\"name\": \"Player A1\", \"jerseyNumber\": \"1\", \"inGame\": true},\r\n            {\"name\": \"Player A2\", \"jerseyNumber\": \"2\", \"inGame\": true}\r\n        ]\r\n    },\r\n    \"teamB\": {\r\n        \"name\": \"Team B\",\r\n        \"coach\": \"Coach B\",\r\n        \"members\": [\r\n            {\"name\": \"Player B1\", \"jerseyNumber\": \"10\", \"inGame\": true},\r\n            {\"name\": \"Player B2\", \"jerseyNumber\": \"11\", \"inGame\": true}\r\n        ]\r\n    }\r\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "{{url}}/api/protocols",
+					"host": [
+						"{{url}}"
+					],
+					"path": [
+						"api",
+						"protocols"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Get Protocol By Id",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"pm.test(\"Status code is 200\", function () {",
+							"    pm.response.to.have.status(200);",
+							"});",
+							"",
+							"pm.test(\"Response has id\", function () {",
+							"    var jsonData = pm.response.json();",
+							"    pm.expect(jsonData).to.have.property('id');",
+							"});"
+						],
+						"type": "text/javascript",
+						"packages": {},
+						"requests": {}
+					}
+				}
+			],
+			"protocolProfileBehavior": {
+				"disableBodyPruning": true
+			},
+			"request": {
+				"auth": {
+					"type": "bearer",
+					"bearer": [
+						{
+							"key": "token",
+							"value": "{{token}}",
+							"type": "string"
+						}
+					]
+				},
+				"method": "GET",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "{{url}}/api/protocols/{{protocolId1}}",
+					"host": [
+						"{{url}}"
+					],
+					"path": [
+						"api",
+						"protocols",
+						"{{protocolId1}}"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Create Protocol 2",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"pm.test(\"Status code is 201\", function () {",
+							"    pm.response.to.have.status(201);",
+							"});",
+							"",
+							"if (pm.response.code === 201) {",
+							"    var jsonData = pm.response.json();",
+							"    pm.collectionVariables.set(\"protocolId2\", jsonData.id);",
+							"}"
+						],
+						"type": "text/javascript",
+						"packages": {}
+					}
+				}
+			],
+			"request": {
+				"auth": {
+					"type": "bearer",
+					"bearer": [
+						{
+							"key": "token",
+							"value": "{{token}}",
+							"type": "string"
+						}
+					]
+				},
+				"method": "POST",
+				"header": [
+					{
+						"key": "Content-Type",
+						"value": "application/json"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n    \"protocolNumber\": \"TEST-002\",\r\n    \"date\": \"2025-11-20\",\r\n    \"competition\": \"Test Competition 2\",\r\n    \"time\": \"19:00\",\r\n    \"headReferee\": \"Test Referee 2\",\r\n    \"venue\": \"Test Venue 2\",\r\n    \"referees\": [\"Referee 3\", \"Referee 4\"],\r\n    \"teamA\": {\r\n        \"name\": \"Team C\",\r\n        \"coach\": \"Coach C\",\r\n        \"members\": [\r\n            {\"name\": \"Player C1\", \"jerseyNumber\": \"3\", \"inGame\": true},\r\n            {\"name\": \"Player C2\", \"jerseyNumber\": \"4\", \"inGame\": true}\r\n        ]\r\n    },\r\n    \"teamB\": {\r\n        \"name\": \"Team D\",\r\n        \"coach\": \"Coach D\",\r\n        \"members\": [\r\n            {\"name\": \"Player D1\", \"jerseyNumber\": \"12\", \"inGame\": true},\r\n            {\"name\": \"Player D2\", \"jerseyNumber\": \"13\", \"inGame\": true}\r\n        ]\r\n    }\r\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "{{url}}/api/protocols",
+					"host": [
+						"{{url}}"
+					],
+					"path": [
+						"api",
+						"protocols"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Delete Protocol By Id",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"pm.test(\"Status code is 200 or 204\", function () {",
+							"    pm.expect(pm.response.code).to.be.oneOf([200, 204]);",
+							"});"
+						],
+						"type": "text/javascript",
+						"packages": {}
+					}
+				}
+			],
+			"request": {
+				"auth": {
+					"type": "bearer",
+					"bearer": [
+						{
+							"key": "token",
+							"value": "{{token}}",
+							"type": "string"
+						}
+					]
+				},
+				"method": "DELETE",
+				"header": [
+					{
+						"key": "Content-Type",
+						"value": "application/json"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "{{url}}/api/protocols/{{protocolId2}}",
+					"host": [
+						"{{url}}"
+					],
+					"path": [
+						"api",
+						"protocols",
+						"{{protocolId2}}"
+					]
+				}
+			},
+			"response": []
+		}
+	],
+	"variable": [
+		{
+			"key": "token",
+			"value": ""
+		},
+		{
+			"key": "protocolId1",
+			"value": ""
+		},
+		{
+			"key": "protocolId2",
+			"value": ""
+		}
+	]
+}

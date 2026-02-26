@@ -1,0 +1,6 @@
+@ProtocolApp_HostAddress = http://localhost:5180
+
+GET {{ProtocolApp_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###
